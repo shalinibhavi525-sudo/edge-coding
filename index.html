@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding from the Edge | Shambhavi's Reality</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: #0f1419;
+            color: #c9d1d9;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f1419 0%, #1c2128 100%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            background: linear-gradient(135deg, #58a6ff 0%, #1f6feb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .subtitle { font-size: 24px; color: #8b949e; font-style: italic; }
+        .location { color: #58a6ff; margin-top: 20px; font-weight: bold; }
+
+        .section { max-width: 1100px; margin: 100px auto; padding: 0 40px; }
+        .section-title {
+            font-size: 36px;
+            color: #58a6ff;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 20px;
+        }
+
+        .environment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: #58a6ff; }
+        .card h3 { color: #58a6ff; margin-bottom: 10px; }
+        .card p { color: #8b949e; line-height: 1.6; }
+        .stat { 
+            display: inline-block; 
+            margin-top: 15px; 
+            padding: 5px 12px; 
+            background: rgba(88, 166, 255, 0.1); 
+            color: #58a6ff; 
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .timeline-item {
+            border-left: 2px solid #58a6ff;
+            margin-left: 20px;
+            padding-left: 30px;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #58a6ff;
+            border-radius: 50%;
+        }
+
+        .timeline-time { color: #58a6ff; font-weight: bold; }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #30363d;
+        }
+
+        canvas { background: #161b22; width: 100%; border-radius: 12px; }
+
+        .footer {
+            text-align: center;
+            padding: 100px 40px;
+            background: #090d10;
+        }
+
+        @media (max-width: 768px) {
+            .environment-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Coding from the Edge</h1>
+        <p class="subtitle">Building the future between the forest and the wire</p>
+        <p class="location">📍 BSF Campus, Tripura, India</p>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">The Setup</h2>
+        <div class="environment-grid">
+            <div class="card">
+                <h3>📡 Data Discipline</h3>
+                <p>Internet is fast, but finite. Every `npm install` and documentation browse is a calculated move to stay within limits.</p>
+                <span class="stat">1.5GB Daily Data Limit</span>
+            </div>
+            <div class="card">
+                <h3>🖥️ Dad's Workstation</h3>
+                <p>My development happens on my father's PC. It's the central hub for my research, coding, and deployments.</p>
+                <span class="stat">The Command Center</span>
+            </div>
+            <div class="card">
+                <h3>🌦️ Seasonal Constraints</h3>
+                <p>The grid and the network are solid—until the Tripura Monsoons hit. Heavy rain brings occasional power shifts and packet loss.</p>
+                <span class="stat">Weather-Dependent Uptime</span>
+            </div>
+            <div class="card">
+                <h3>🐒 Garden Neighbors</h3>
+                <p>Monkeys frequent our roof and kitchen garden. They aren't thieves, just curious acrobats providing a wild backdrop to my work.</p>
+                <span class="stat">Nature's Code Reviewers</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Workflow: Rain vs. Shine</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <p class="timeline-time">Standard Day</p>
+                <h4>Full Velocity</h4>
+                <p>The network is good. Dad's PC is free. This is when I do the heavy lifting: training models, complex algorithms, and deep research.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-time">Rainy Afternoon</p>
+                <h4>Offline Mode</h4>
+                <p>Power cuts happen during storms. I switch to documentation I've already saved or sketch out logic on paper until the grid stabilizes.</p>
+            </div>
+            <div class="timeline-item">
+                <p class="timeline-time">Night Shift</p>
+                <h4>The Deployment Window</h4>
+                <p>Silence in the BSF campus. Dad's PC is mine for the night. I push my final commits and manage my daily data usage for the next day.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Built with Resilience</h2>
+        <div class="project-grid">
+            <div class="project-card"><h4>🛡️ Veritas</h4><p>AI Fact-Checking</p></div>
+            <div class="project-card"><h4>🆔 Parichay</h4><p>Digital Identity</p></div>
+            <div class="project-card"><h4>🌴 EdgeDev</h4><p>Low-Bandwidth Tools</p></div>
+            <div class="project-card"><h4>🧠 EchoAid</h4><p>Emotion AI</p></div>
+            <div class="project-card"><h4>🎨 Varnika</h4><p>Algorithmic Art</p></div>
+            <div class="project-card"><h4>📄 Research</h4><p>ML Compression</p></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Data Strategy</h2>
+        <p style="text-align: center; color: #8b949e; margin-bottom: 20px;">Managing 1.5GB/day requires precise engineering.</p>
+        <canvas id="dataChart" width="800" height="300"></canvas>
+    </div>
+
+    <div class="footer">
+        <h2>"Constraints are just hidden opportunities."</h2>
+        <p style="margin-top: 20px; color: #8b949e;">
+            Shambhavi Singh<br>
+            Tripura, India<br>
+            MIT Class of 2029 Aspirant
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('dataChart');
+        const ctx = canvas.getContext('2d');
+        
+        const labels = ['OS Updates', 'VS Code Sync', 'Git Push', 'Research', 'Remaining'];
+        const values = [400, 100, 50, 600, 350]; // Total 1500MB
+        const colors = ['#f85149', '#8b949e', '#58a6ff', '#3fb950', '#21262d'];
+
+        let currentX = 50;
+        const chartWidth = canvas.width - 100;
+
+        values.forEach((val, i) => {
+            const barWidth = (val / 1500) * chartWidth;
+            ctx.fillStyle = colors[i];
+            ctx.fillRect(currentX, 100, barWidth, 60);
+            
+            ctx.fillStyle = '#c9d1d9';
+            ctx.font = '12px Arial';
+            if(barWidth > 40) {
+                ctx.fillText(labels[i], currentX, 90);
+                ctx.fillText(val + 'MB', currentX, 180);
+            }
+            
+            currentX += barWidth;
+        });
+    </script>
+</body>
+</html>
+        
